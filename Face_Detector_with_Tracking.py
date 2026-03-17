@@ -2,6 +2,7 @@
 
 import cv2
 
+# Wrapper for multiple builds of OpenCV (have different ways of calling TrackerKFC)
 def make_tracker():
     return cv2.TrackerKCF_create()
 
