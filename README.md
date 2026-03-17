@@ -2,7 +2,7 @@ Just a few clarifications on some stuff in the algorithm:
 
 What is a Haar Cascade?
 
-OpenCV's Haar Cascades are pretrained adaboost algorithms to detect certain objects in images/videos using Haar features. Since these are pretrained, they are hardcoded into the xml, so you can't train these yourself, but you can make your own if you really want.
+Haar Cascades are pretrained object detection models based on Haar-like features and the AdaBoost algorithm. OpenCV provides these models as XML files containing learned parameters. While you can train your own cascades, it’s time-consuming, so most people use the pretrained ones (e.g., for face detection).
 
 From Stack Overflow on detectMultiScale() function:
 1. scaleFactor – Parameter specifying how much the image size is reduced at each image scale.
