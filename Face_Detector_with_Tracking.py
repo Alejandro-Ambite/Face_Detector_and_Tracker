@@ -6,9 +6,9 @@ import cv2
 def make_tracker():
     return cv2.TrackerKCF_create()
 
+# Open the default camera
 cap = cv2.VideoCapture(0)
 
-# Open the default camera
 face_cascade = cv2.CascadeClassifier(
     "/Users/alex/Downloads/haarcascade_frontalface_default.xml"
 )
