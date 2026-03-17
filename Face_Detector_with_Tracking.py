@@ -38,6 +38,7 @@ while True:
         detect_counter += 1
         # run detection on the first frame (detect_counter == 1) or every Nth frame
         if detect_counter % detect_every_x_frames == 0:
+            # DetectMultiScale(frame, scale factor, how many neighbors each candidate rectangle should have to retain it)
             faces = face_cascade.detectMultiScale(gray, 1.3, 5)
             for (fx, fy, fw, fh) in faces:
                 cv2.rectangle(frame, (fx, fy), (fx + fw, fy + fh), (255, 0, 0), 2)
