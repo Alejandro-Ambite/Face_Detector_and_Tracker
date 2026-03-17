@@ -10,3 +10,4 @@ From Stack Overflow on detectMultiScale() function:
 2. minNeighbors – Parameter specifying how many neighbors each candidate rectangle should have to retain it.
    This parameter will affect the quality of the detected faces. Higher value results in less detections but with        higher quality. 3~6 is a good value for it.
 3. We didn't use minSize or maxSize they define the minimum and maximum object size to detect, helping filter out irrelevant detections.
+4. Returns the coordinates of a rectangle it makes over the detected object (x, y, w, h)
