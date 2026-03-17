@@ -2,15 +2,20 @@
 
 import cv2
 
-# Wrapper for multiple builds of OpenCV (have different ways of calling TrackerKFC)
+# Wrapper for multiple builds of OpenCV (have different ways of calling TrackerKFC) or different trackers
 def make_tracker():
     return cv2.TrackerKCF_create()
 
-# Open the default camera
+# Open default camera
 cap = cv2.VideoCapture(0)
 
+# Lower Resolution for Faster Performance
+cap.set(cv2.CAP_PROP_FRAME_WIDTH, 640)
+cap.set(cv2.CAP_PROP_FRAME_HEIGHT, 480)
+
+# Open the default camera
 face_cascade = cv2.CascadeClassifier(
-    "/Users/alex/Downloads/haarcascade_frontalface_default.xml"
+    "/Users/alex/Documents/USC/Clubs/Personal_Projects/Arduino_Laser_Face_Tracker/haarcascade_frontalface_default.xml"
 )
 
 detect_every_x_frames = 10
@@ -38,8 +43,7 @@ while True:
         detect_counter += 1
         # run detection on the first frame (detect_counter == 1) or every Nth frame
         if detect_counter % detect_every_x_frames == 0:
-            # DetectMultiScale(frame, scale factor, how many neighbors each candidate rectangle should have to retain it)
-            faces = face_cascade.detectMultiScale(gray, 1.3, 5)
+            faces = face_cascade.detectMultiScale(gray, 1.3, 5)  # DetectMultiScale(frame, scale factor, how many neighbors each candidate rectangle should have to retain it)
             for (fx, fy, fw, fh) in faces:
                 cv2.rectangle(frame, (fx, fy), (fx + fw, fy + fh), (255, 0, 0), 2)
                 cv2.circle(frame, center=(int(fx + fw/2), int(fy + fh/2)), radius=10, color=(0, 255, 0), thickness=2)
