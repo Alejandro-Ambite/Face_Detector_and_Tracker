@@ -1,6 +1,20 @@
 ### Face Detector w/ Tracker
-
 import cv2
+import serial
+import time
+
+arduinoData = serial.Serial('/dev/cu.usbserial-110', 9600) #Change this based on your serial port
+time.sleep(2)  # give Arduino time to reset
+
+frame_send_counter = 0
+send_every_n_frames = 3
+
+def send_coordinates_to_arduino(x, y):
+    # Convert the coordinates to a string and send it to Arduino
+    coordinates = f"{x},{y}\n"
+    arduinoData.write(coordinates.encode())
+    # print(f"X{x}Y{y}\n")
+
 
 # Wrapper for multiple builds of OpenCV (have different ways of calling TrackerKFC) or different trackers
 def make_tracker():
@@ -47,7 +61,6 @@ while True:
             for (fx, fy, fw, fh) in faces:
                 cv2.rectangle(frame, (fx, fy), (fx + fw, fy + fh), (255, 0, 0), 2)
                 cv2.circle(frame, center=(int(fx + fw/2), int(fy + fh/2)), radius=10, color=(0, 255, 0), thickness=2)
-
 
             if len(faces) > 0:
                 # choose the largest face to initialize (more stable if many detections)
@@ -110,6 +123,19 @@ while True:
                 y = max(0, min(y, h_frame - 1))
                 w = max(1, min(w, w_frame - x))
                 h = max(1, min(h, h_frame - y))
+                center_x = x + w/2
+                center_y = y + h/2
+                servo_x = int((center_x/w_frame) * 180)
+                servo_y = int((center_y/h_frame) * 180)
+
+                # Clamp possible servo motor x,y values (0, 180)
+                servo_x = max(0, min(servo_x, 180))
+                servo_y = max(0, min(servo_y, 180))
+
+                # Send coordinates to arduino every 3 frames or 10 updates per sec
+                frame_send_counter += 1
+                if frame_send_counter % send_every_n_frames == 0:
+                    send_coordinates_to_arduino(servo_x, servo_y)
 
                 cv2.rectangle(frame, (x, y), (x + w, y + h), (0, 255, 0), 2)
                 cv2.circle(frame, center=(int(x + w/2), int(y + h/2)), radius=10, color=(0, 255, 0), thickness=2)
